@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><style id="ff"></style><style>*{box-sizing:border-box;margin:0}body{overflow:hidden;background:#000;-webkit-font-smoothing:antialiased}#v{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:P;word-break:keep-all}.a{position:absolute}</style><div id="v"></div><script>
+let C,G=[];const V=document.getElementById('v'),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),back=k=>{k=cl(k)-1;return 1+2.4*k*k*k+1.4*k*k};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),cv=document.createElement('canvas').getContext('2d');
+async function setup(c){C=c;const ff=[[800,'ExtraBold'],[900,'Black']];document.getElementById('ff').textContent=ff.map(f=>`@font-face{font-family:P;font-weight:${f[0]};src:url("${c.fonts}/Pretendard-${f[1]}.otf")}`).join('');await Promise.all(ff.map(f=>document.fonts.load(`${f[0]} 20px P`,'가A1')));
+ // 한 번에 띄울 자막 묶음: 12자 안팎, 문장이 끝나거나 말이 쉬면 끊는다
+ let g=[];const end=()=>{if(g.length)G.push(g);g=[]};c.words.forEach((w,i)=>{if(g.length&&(g.map(x=>x.w).join(' ').length+w.w.length+1>13||w.s-g[g.length-1].e>.5))end();g.push(w);if(/[.?!]$/.test(w.w))end()});end()}
+async function render(k){const t=k/C.fps;let i=-1;G.forEach((g,j)=>{if(t>=g[0].s-.04)i=j});const g=G[i];let h='';
+ if(g){const nx=G[i+1]?G[i+1][0].s-.04:1e9,e=g[g.length-1].e+.6;if(t<Math.min(nx,e)){const s=g.map(w=>w.w).join(' ');cv.font='900 116px P';const fs=Math.min(116,116*930/(cv.measureText(s).width*.965));const pop=back((t-g[0].s+.04)/.2);
+ h=`<div class=a style="left:0;width:1080px;top:${C.split?890:1290}px;text-align:center;white-space:nowrap;font:900 ${fs}px/1.2 P;letter-spacing:-.035em;transform:scale(${.8+.2*pop})">${g.map((w,j)=>{const on=t>=w.s-.03&&(j==g.length-1||t<g[j+1].s-.03);return`<span style="display:inline-block;color:${on?C.accent:'#fff'};-webkit-text-stroke:16px #000;paint-order:stroke fill;text-shadow:0 8px 22px #0009;transform:scale(${on?1.05:1})">${esc(w.w)}</span>`}).join(' ')}</div>`}}
+ const T=C.title.split('\n').filter(Boolean),plain=x=>x.replace(/\*/g,'');cv.font='900 96px P';const ts=Math.min(96,...T.map(x=>96*940/cv.measureText(plain(x)).width));
+ const title=T.length?`<div class=a style="left:0;top:0;width:1080px;height:640px;background:linear-gradient(#000c,#0007 55%,transparent)"></div><div class=a style="left:0;width:1080px;top:170px;text-align:center;font:900 ${ts}px/1.2 P;letter-spacing:-.04em;color:#fff;text-shadow:0 6px 24px #000a">${T.map(x=>x.split('*').map((q,j)=>j%2?`<span style="color:${C.accent}">${esc(q)}</span>`:esc(q)).join('')).join('<br>')}</div>`:'';
+ V.innerHTML=`<img class=a src=b${k}.jpg style="left:0;top:0;width:1080px;height:1920px">${C.split?"":`<div class=a style="left:0;right:0;bottom:0;height:900px;background:linear-gradient(transparent,#0009)"></div>`}${title}${h}`;
+ await V.querySelector('img').decode();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}
+</script>
