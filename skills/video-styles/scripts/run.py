@@ -6,7 +6,9 @@ from pathlib import Path
 HOME = Path(os.environ.get('STYLES_HOME') or Path.home() / '.cache' / 'video-styles')
 ENV = HOME / 'venv'
 PY = ENV / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
-OK = HOME / 'ready-2'
+OK = HOME / 'ready-3'
+os.environ['PLAYWRIGHT_BROWSERS_PATH'] = str(HOME / 'browsers')   # 받는 것은 모두 이 폴더 안에만 둔다
+os.environ['HF_HOME'] = str(HOME / 'models')
 NEED = ['numpy>=2,<3', 'opencv-python-headless>=4.10,<5', 'pillow>=11', 'onnxruntime>=1.20', 'playwright>=1.50', 'imageio-ffmpeg>=0.5']  # OpenCV 5에는 얼굴 찾기(CascadeClassifier)가 없다
 
 
